@@ -4,7 +4,7 @@ import React from "react";
 import { Check, Building, Banknote, IdCard, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-interface Step {
+export interface Step {
   id: number;
   title: string;
   description: string;
@@ -13,9 +13,11 @@ interface Step {
 
 interface ProcessStepperProps {
   currentStep: number;
+  /** Optional custom steps. Defaults to the escrow booking flow steps. */
+  steps?: Step[];
 }
 
-const steps: Step[] = [
+const DEFAULT_STEPS: Step[] = [
   {
     id: 1,
     title: "Escrow created",
@@ -46,7 +48,10 @@ const steps: Step[] = [
   },
 ];
 
-export const ProcessStepper = ({ currentStep }: ProcessStepperProps) => {
+export const ProcessStepper = ({
+  currentStep,
+  steps = DEFAULT_STEPS,
+}: ProcessStepperProps) => {
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-bold text-foreground">Process</h3>

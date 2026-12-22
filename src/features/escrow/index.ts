@@ -13,6 +13,7 @@ export { EscrowContractCard } from "./components/EscrowContractCard";
 export { InvoiceHeader } from "./components/InvoiceHeader";
 export { ProcessStepper } from "./components/ProcessStepper";
 export { EscrowPartyInfo } from "./components/views/EscrowPartyInfo";
+export type { Step } from "./components/ProcessStepper";
 
 // Read-only data (demo fixtures until the escrow API is wired)
 export { getStubEscrow } from "./data/stubEscrow";
